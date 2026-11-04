@@ -1,0 +1,13 @@
+{
+  "name": "repo-blueprints",
+  "version": "0.1.0",
+  "description": "Keep repository folder structures consistent across projects. Pick a blueprint, scaffold it, grow it by explicit rules, audit drift, and add your own variants in any language.",
+  "author": {
+    "name": "Freddy Tacuri",
+    "url": "https://github.com/Freddyz5"
+  },
+  "homepage": "https://github.com/Freddyz5/repo-blueprints",
+  "repository": "https://github.com/Freddyz5/repo-blueprints",
+  "license": "MIT",
+  "keywords": ["scaffold", "folder-structure", "architecture", "hexagonal", "monorepo", "blueprints"]
+}

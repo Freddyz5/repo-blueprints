@@ -1,0 +1,14 @@
+{
+  "name": "freddyz5",
+  "owner": {
+    "name": "Freddy Tacuri",
+    "url": "https://github.com/Freddyz5"
+  },
+  "plugins": [
+    {
+      "name": "repo-blueprints",
+      "source": "./",
+      "description": "Consistent repository folder structures from reusable, extensible blueprints."
+    }
+  ]
+}
