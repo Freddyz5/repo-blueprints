@@ -1,0 +1,34 @@
+---
+name: my-preset
+description: One line saying what this family of variants is for.
+language: Any
+placeholders:
+  - token: __Module__
+    meaning: Module / business concept name
+    case: PascalCase plural
+---
+
+<!--
+Copy this folder to start a new preset:
+  cp -r blueprints/_template blueprints/<your-preset>
+Rename `example-variant`, fill every section and run:
+  python3 scripts/validate_blueprints.py blueprints
+-->
+
+## Naming
+
+- Modules: …
+- Technical folders: …
+- Files: …
+- Exceptions: …
+
+## Conventions
+
+- Module entry point: …
+- Shared module: …
+- Tests: …
+
+## Layout
+
+- Standalone: …
+- Monorepo: …
