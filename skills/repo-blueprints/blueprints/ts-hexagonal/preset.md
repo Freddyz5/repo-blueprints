@@ -1,0 +1,49 @@
+---
+name: ts-hexagonal
+description: TypeScript projects with a hexagonal core consumed by GraphQL/REST APIs and Astro/Next web apps, organized by module.
+language: TypeScript
+placeholders:
+  - token: __Module__
+    meaning: Module / business concept name
+    case: PascalCase plural (Users, Orders)
+  - token: __Entity__
+    meaning: Main entity of the module
+    case: PascalCase singular (User, Order)
+  - token: __Action__
+    meaning: Use case action; one file per action
+    case: PascalCase verb (Create, Update, Find)
+  - token: __Tech__
+    meaning: Persistence technology of a repository adapter
+    case: PascalCase (Drizzle, Prisma, Postgres)
+  - token: __route__
+    meaning: URL segment of a page
+    case: lowercase kebab-case (users, order-history)
+---
+
+## Naming
+
+- Modules and domain concepts in **PascalCase**: `Users`, `Create`, `UserCreate`.
+- Exception: the `shared` module is always lowercase.
+- Technical and layer folders in lowercase kebab-case: `domain`, `application`, `use-cases`, `value-objects`.
+- Folders that group many files of the same kind are **plural**: `queries`, `mutations`, `handlers`, `schemas`, `dtos`, `use-cases`.
+- Files: entity name + role, no generic prefixes. Module `Users` → `User`, `UserId`, `UserErrors`, `UserRepository`.
+- Repository adapters: `<Entity><Tech>Repository` → `UserDrizzleRepository`.
+- Use cases: `<Entity><Action>` + `<Entity><Action>Request` → `UserCreate`, `UserCreateRequest`.
+- API operation files (resolvers, handlers) in camelCase, named after the operation: `createUser`, `getUser`.
+- URL segments (route folders) in lowercase kebab-case.
+
+## Conventions
+
+- Every module exposes an `index.ts` as its public API. Outside code imports only that file.
+- Whatever is not exported from `index.ts` is private to the module; exposing it is an explicit decision.
+- `shared` is a module like the others, sibling of the rest, meant to be used by them. Only what two or more modules use goes into it.
+- Tests live next to the code: `<File>.test.ts`.
+- Web apps keep two kinds of static data apart: `constants/` inside a module for values its code uses (list options, states, limits), and `content/` for the site's text (titles, descriptions, copy), with one file per language if the site is multilingual.
+
+## Layout
+
+Ask at the start whether the project is standalone or a monorepo.
+
+- **Standalone:** each variant is its own project at the repository root.
+- **Monorepo** (Turborepo or similar): apps under `apps/` (`api-graphql`, `api-rest`, `web-astro`, `web-next`) and packages under `packages/` (`core`, plus shared packages such as a database client or a generated GraphQL client). The internal structure of each variant does not change.
+- A monorepo is worth it when two or more apps consume `core` or share types.
