@@ -41,6 +41,10 @@ placeholders:
 - `shared` is a module like the others, sibling of the rest, meant to be used by them. Only what two or more modules use goes into it.
 - Tests live next to the code: `<File>.test.ts`.
 - Web apps keep two kinds of static data apart: `constants/` inside a module for values its code uses (list options, states, limits), and `content/` for the site's text (titles, descriptions, copy), with one file per language if the site is multilingual.
+- Functions are written mostly as **arrow functions** assigned to `const`: components, hooks, resolvers, handlers, helpers and callbacks (`export const createUser = async (input) => { … }`). Declare them before use, since `const` is not hoisted. Exceptions, where `function` or method syntax is kept:
+  - Class methods (use cases, entities, value objects, repositories keep `class` with methods like `run`): arrow properties break `super`, are recreated per instance and are harder to mock.
+  - Generators (`function*`), which have no arrow form.
+  - Overloaded functions, which TypeScript only allows as declarations.
 - Web markup is **semantic HTML**. Not a style choice: it is required for accessibility and SEO.
   - Landmarks: `header`, `nav`, `main` (one per page), `aside`, `footer`; `section` and `article` for blocks of content. `div` and `span` only for layout or styling without meaning.
   - `button` for actions, `a href` for navigation. Never a `div` or `span` with a click handler.
