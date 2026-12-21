@@ -79,6 +79,7 @@ Turns a description or an existing repository into a reusable variant.
 2. Compare the repo with the variant and the preset. Check:
    - missing **Required** paths;
    - naming that breaks the preset's casing or the plural rule;
+   - technical folders at module level where a business module is expected (screaming architecture), except folders a framework or tool imposes;
    - identifiers written in a language other than the preset's;
    - modules whose inner structure differs from their siblings without a growth rule explaining it;
    - imports into another module's internals (when the language makes it detectable with a search);

@@ -24,6 +24,8 @@ It works with any language or framework. It ships with one example preset (TypeS
 
 ## How it works
 
+The structure is **screaming architecture outside, hexagonal inside**: top-level folders are business modules (`Users`, `Orders`), and each module is split by layer. Folders a framework imposes (`app/`, `pages/`, `public/`…) keep their required shape and stay thin.
+
 Rules live at three levels, from most general to most specific:
 
 ```
@@ -70,7 +72,7 @@ The skill is a plain folder with a `SKILL.md`. Copy or zip `skills/repo-blueprin
 
 ### `ts-hexagonal`
 
-TypeScript projects with a hexagonal core, organized by module.
+TypeScript projects organized by module (screaming architecture) with a hexagonal core.
 
 | Variant | For |
 |---|---|

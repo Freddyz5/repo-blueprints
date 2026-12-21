@@ -4,7 +4,8 @@ These apply to every blueprint, in any language. A preset or variant may make th
 
 ## Organization
 
-1. **Organize by module, not by file type.** Things that change together live together. A module is a business concept (`Users`, `Orders`), not a technical layer.
+1. **Organize by module, not by file type (screaming architecture).** Things that change together live together. A module is a business concept (`Users`, `Orders`), not a technical layer, so opening the source folder shows what the system is about, not which framework it uses. Inside a module, the preset may split by layer (e.g. hexagonal: `domain`, `application`, `infrastructure`).
+   - **Not strictly everywhere.** Folders that a framework or tool requires by name or location (`app/` in Next.js, `pages/` in Astro, `public/`, migration folders, CI config…) keep the shape the tool imposes. What lives there stays thin and delegates to the modules.
 2. **Same module, same name, everywhere.** If `Orders` exists in the core, the API and the web app, it is called `Orders` in all of them.
 3. **Every module has a public entry point** (an `index`, `__init__`, `mod`, barrel, package export…). Code outside the module imports only from that entry point, never from its internals. Whatever is not exported is private; exposing it is an explicit decision.
 

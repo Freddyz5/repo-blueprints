@@ -1,6 +1,6 @@
 ---
 name: ts-hexagonal
-description: TypeScript projects with a hexagonal core consumed by GraphQL/REST APIs and Astro/Next web apps, organized by module.
+description: TypeScript projects organized by module (screaming architecture) with a hexagonal core, consumed by GraphQL/REST APIs and Astro/Next web apps.
 language: TypeScript
 placeholders:
   - token: __Module__

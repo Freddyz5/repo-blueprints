@@ -24,6 +24,8 @@ Funciona con cualquier lenguaje o framework. Incluye un preset de ejemplo (TypeS
 
 ## Cómo funciona
 
+La estructura es **screaming architecture por fuera, hexagonal por dentro**: las carpetas de primer nivel son módulos del negocio (`Users`, `Orders`) y cada módulo se divide por capas. Las carpetas que impone un framework (`app/`, `pages/`, `public/`…) mantienen la forma que exige y se mantienen delgadas.
+
 Las reglas viven en tres niveles, de lo más general a lo más específico:
 
 ```
@@ -70,7 +72,7 @@ La skill es una carpeta con un `SKILL.md`. Copia o comprime `skills/repo-bluepri
 
 ### `ts-hexagonal`
 
-Proyectos TypeScript con un core hexagonal, organizados por módulo.
+Proyectos TypeScript organizados por módulo (screaming architecture) con un core hexagonal.
 
 | Variante | Para |
 |---|---|
