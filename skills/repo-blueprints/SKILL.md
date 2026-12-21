@@ -84,7 +84,8 @@ Turns a description or an existing repository into a reusable variant.
    - imports into another module's internals (when the language makes it detectable with a search);
    - adapters containing business logic (flag, do not judge deeply);
    - things in `shared` used by a single module;
-   - optional folders that are empty.
+   - optional folders that are empty;
+   - preset **Conventions** that can be checked by reading the code (e.g. semantic HTML in web variants).
 3. Report grouped by severity (**breaks a rule** / **inconsistent** / **suggestion**), each with path, the rule it relates to and a proposed fix.
 4. Do not change files during an audit. Offer to fix afterwards.
 

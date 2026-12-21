@@ -41,6 +41,12 @@ placeholders:
 - `shared` is a module like the others, sibling of the rest, meant to be used by them. Only what two or more modules use goes into it.
 - Tests live next to the code: `<File>.test.ts`.
 - Web apps keep two kinds of static data apart: `constants/` inside a module for values its code uses (list options, states, limits), and `content/` for the site's text (titles, descriptions, copy), with one file per language if the site is multilingual.
+- Web markup is **semantic HTML**. Not a style choice: it is required for accessibility and SEO.
+  - Landmarks: `header`, `nav`, `main` (one per page), `aside`, `footer`; `section` and `article` for blocks of content. `div` and `span` only for layout or styling without meaning.
+  - `button` for actions, `a href` for navigation. Never a `div` or `span` with a click handler.
+  - One `h1` per page and headings in order, without skipping levels.
+  - Lists in `ul`/`ol`, tabular data in `table`.
+  - Every form control has a `label`; every image has an `alt` (empty only when it is decorative).
 
 ## Layout
 
