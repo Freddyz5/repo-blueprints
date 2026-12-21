@@ -32,3 +32,4 @@ These apply to every blueprint, in any language. A preset or variant may make th
 
 15. **Each app is independent.** A monorepo only wraps apps and packages; it never changes their internal structure.
 16. **Tests live next to the code they test**, unless the preset says otherwise.
+17. **Commands are documented where they live.** Every command a developer runs by hand during normal work is listed in the README of the app or package that defines it: how to run it, its arguments (`<required>`, `[optional]`), what it needs (e.g. an environment variable) and one line on what it does. Commands that run on their own (install and lifecycle hooks, helpers only called by other commands) are left out, unless they have a side effect the developer should know. The README is updated in the same change that adds, changes or removes a command.

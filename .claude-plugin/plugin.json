@@ -1,6 +1,6 @@
 {
   "name": "repo-blueprints",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Keep repository folder structures consistent across projects. Pick a blueprint, scaffold it, grow it by explicit rules, audit drift, and add your own variants in any language.",
   "author": {
     "name": "Freddy Tacuri",

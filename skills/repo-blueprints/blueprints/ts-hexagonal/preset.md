@@ -40,6 +40,22 @@ placeholders:
 - Whatever is not exported from `index.ts` is private to the module; exposing it is an explicit decision.
 - `shared` is a module like the others, sibling of the rest, meant to be used by them. Only what two or more modules use goes into it.
 - Tests live next to the code: `<File>.test.ts`.
+- Commands are the `scripts` of each `package.json`, run with the project's package manager, detected from the lockfile (`yarn.lock`, `bun.lock`/`bun.lockb`, `pnpm-lock.yaml`, `package-lock.json`); never assume one. Each README has a **Commands** section written as one code block, grouped by topic, with a comment per command:
+
+  ```bash
+  # Database (requires DATABASE_URL in .env)
+  yarn db:generate <name>   # creates a new migration; name is required
+  yarn migrate              # applies pending migrations
+
+  # Quality
+  yarn lint [--fix]         # checks the code; --fix applies automatic fixes
+
+  # Runs on its own
+  # postinstall: generates the GraphQL client (needs the API schema)
+  ```
+
+  Lifecycle hooks (`pre*`, `post*`, `prepare`) and helper scripts only called by other scripts are omitted, except for a one-line note when they have a side effect worth knowing.
+- In a monorepo, the root README lists the global commands and how to run an app's command from the root; each app and package documents its own commands in its own README.
 - Web apps keep two kinds of static data apart: `constants/` inside a module for values its code uses (list options, states, limits), and `content/` for the site's text (titles, descriptions, copy), with one file per language if the site is multilingual.
 - Functions are written mostly as **arrow functions** assigned to `const`: components, hooks, resolvers, handlers, helpers and callbacks (`export const createUser = async (input) => { … }`). Declare them before use, since `const` is not hoisted. Exceptions, where `function` or method syntax is kept:
   - Class methods (use cases, entities, value objects, repositories keep `class` with methods like `run`): arrow properties break `super`, are recreated per instance and are harder to mock.
