@@ -35,7 +35,7 @@ placeholders:
 ---
 
 ## Naming
-Casing for modules, technical folders and files, plus any exceptions.
+Language of identifiers, casing for modules, technical folders and files, plus any exceptions.
 
 ## Conventions
 Rules shared by every variant of the preset (tests, entry points, shared module…).

@@ -22,6 +22,7 @@ placeholders:
 
 ## Naming
 
+- **Identifiers are always in English**: modules, folders, files, components, hooks, functions, variables, types, GraphQL types and database tables/columns. A concept named in Spanish is translated: `Tableros` → `Boards`, `TarjetaGasto` → `ExpenseCard`, `useResumenMes` → `useMonthSummary`. Spanish (or any other language) appears only in text users see, which lives in `content/`.
 - Modules and domain concepts in **PascalCase**: `Users`, `Create`, `UserCreate`.
 - Exception: the `shared` module is always lowercase.
 - Technical and layer folders in lowercase kebab-case: `domain`, `application`, `use-cases`, `value-objects`.
