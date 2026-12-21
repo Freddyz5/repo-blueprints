@@ -16,8 +16,8 @@ placeholders:
     meaning: Persistence technology of a repository adapter
     case: PascalCase (Drizzle, Prisma, Postgres)
   - token: __route__
-    meaning: URL segment of a page
-    case: lowercase kebab-case (users, order-history)
+    meaning: URL segment of a page, in the language chosen for URLs
+    case: lowercase kebab-case (users, historial-pedidos)
 ---
 
 ## Naming
@@ -31,7 +31,8 @@ placeholders:
 - Repository adapters: `<Entity><Tech>Repository` → `UserDrizzleRepository`.
 - Use cases: `<Entity><Action>` + `<Entity><Action>Request` → `UserCreate`, `UserCreateRequest`.
 - API operation files (resolvers, handlers) in camelCase, named after the operation: `createUser`, `getUser`.
-- URL segments (route folders) in lowercase kebab-case.
+- URL segments (route folders) in lowercase kebab-case, in the language chosen for URLs (see Questions). Never assume it: the app may be Spanish-only, English-only or bilingual.
+- Comments and in-repo docs are written in the language chosen for comments (see Questions). Never assume it.
 
 ## Conventions
 
@@ -48,3 +49,10 @@ Ask at the start whether the project is standalone or a monorepo.
 - **Standalone:** each variant is its own project at the repository root.
 - **Monorepo** (Turborepo or similar): apps under `apps/` (`api-graphql`, `api-rest`, `web-astro`, `web-next`) and packages under `packages/` (`core`, plus shared packages such as a database client or a generated GraphQL client). The internal structure of each variant does not change.
 - A monorepo is worth it when two or more apps consume `core` or share types.
+
+## Questions
+
+Asked once when a project starts, for every variant of this preset. Record the answers in `.blueprint.json` under `decisions` and never assume them.
+
+- **Language of comments and in-repo docs**: Spanish, English or other? (`decisions.commentsLanguage`)
+- **Language of URLs** (only when a web variant is chosen): Spanish only, English only, or bilingual? If bilingual, which locale is the default? (`decisions.urlLanguage`, `decisions.defaultLocale`)

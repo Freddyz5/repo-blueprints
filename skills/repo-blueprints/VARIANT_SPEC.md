@@ -42,9 +42,13 @@ Rules shared by every variant of the preset (tests, entry points, shared moduleâ
 
 ## Layout
 How variants are combined: standalone projects, monorepo layout, or both.
+
+## Questions
+Project-level decisions the preset leaves open (e.g. language of comments or URLs).
+Asked once at the start; answers go to `.blueprint.json` under `decisions`.
 ```
 
-Required: the frontmatter fields `name`, `description`, `language`, `placeholders`, and the sections **Naming** and **Conventions**. **Layout** is required when the preset has more than one variant.
+Required: the frontmatter fields `name`, `description`, `language`, `placeholders`, and the sections **Naming** and **Conventions**. **Layout** is required when the preset has more than one variant. **Questions** is optional.
 
 ---
 
@@ -128,9 +132,16 @@ Every scaffolded project gets a record at its root, so the skill can expand and 
     { "name": "web-next", "path": "apps/web" }
   ],
   "modules": ["Users", "Orders"],
-  "layout": "monorepo"
+  "layout": "monorepo",
+  "decisions": {
+    "commentsLanguage": "es",
+    "urlLanguage": "bilingual",
+    "defaultLocale": "es"
+  }
 }
 ```
+
+`decisions` holds the answers to the preset's and variants' **Questions** that affect later work. The skill reads them before generating code and never asks them again; a decision that is missing is asked, not assumed.
 
 ---
 

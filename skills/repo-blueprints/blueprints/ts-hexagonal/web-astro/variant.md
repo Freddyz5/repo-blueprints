@@ -33,8 +33,11 @@ Modules are wrapped in `src/modules/` because they share `src/` with `pages/` an
 
 - Multilingual site → one file per language in `src/content/` (`es.json`, `en.json`) instead of `site.json`.
 - A component used by a second module moves to `src/modules/shared/components/`.
+- Bilingual URLs → one route folder per locale in `src/pages/` (`es/`, `en/`), each segment in its own language.
 
 ## Questions
+
+- Language of URLs, if the preset question was not answered yet: Spanish only, English only, or bilingual (and the default locale)?
 
 - Which sections or modules does the site start with?
 - Will the site be multilingual? (changes `content/`)

@@ -36,8 +36,11 @@ Modules live directly in `src/` (no `modules/` wrapper) because routes live in `
 - Route groups `(group)/` and dynamic segments `[id]/` are added in `app/` as routes need them; route folders are lowercase.
 - Multilingual app → one file per language in `content/` instead of `site.json`.
 - A component used by a second module moves to `src/shared/components/`.
+- Bilingual URLs → a `[locale]/` segment at the top of `app/`; route segments follow `decisions.urlLanguage`.
 
 ## Questions
+
+- Language of URLs, if the preset question was not answered yet: Spanish only, English only, or bilingual (and the default locale)?
 
 - Which modules does the app start with, and which route shows each?
 - Will it use server actions, or consume an API from this project?

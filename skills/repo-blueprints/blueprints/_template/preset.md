@@ -33,3 +33,9 @@ Rename `example-variant`, fill every section and run:
 
 - Standalone: …
 - Monorepo: …
+
+## Questions
+
+Optional. Project-level decisions this preset leaves open; asked once at the start and recorded in `.blueprint.json` under `decisions`.
+
+- …
